@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Organisasi - Himpunan Mahasiswa Ilmu Perpustakaan & Informasi</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Menghubungkan ke File CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. NAVBAR (MENU NAVIGASI)
+         ===================================================================== -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="org-brand">
+                <div class="org-logo">
+                    <i class="ph-fill ph-compass"></i>
+                </div>
+                <div>
+                    <h1 class="editable" data-key="orgShortName">HIMAPI</h1>
+                    <span class="editable" data-key="orgTagline">Kabinet Aksara Muda</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#beranda" class="active">Beranda</a>
+                <a href="#tentang">Tentang Kami</a>
+                <a href="#pengurus">Struktur Pengurus</a>
+                <a href="#galeri">Galeri Kegiatan</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="toggleEditBtn" class="btn-edit">
+                    <i class="ph ph-pencil-simple-line"></i>
+                    <span>Mode Edit: OFF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Panduan saat Mode Edit Aktif -->
+    <div id="editBanner" class="edit-banner hidden">
+        <div class="container edit-banner-content">
+            <div class="edit-info">
+                <i class="ph-fill ph-magic-wand"></i>
+                <span><strong>Mode Edit Aktif:</strong> Klik teks bergaris putus-putus untuk mengedit tulisan, atau klik tombol <strong>"Ganti Foto"</strong> pada gambar untuk mengunggah foto baru.</span>
+            </div>
+            <div class="edit-btns">
+                <button id="resetAllBtn" class="btn-reset">Reset Default</button>
+                <button id="finishEditBtn" class="btn-done">Simpan & Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. HERO SECTION (SAMPUL UTAMA & FOTO ORGANISASI)
+         ===================================================================== -->
+    <section id="beranda" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="pill-badge">
+                    <i class="ph-fill ph-sparkle"></i>
+                    <span class="editable" data-key="heroBadge">Organisasi Kemahasiswaan • Periode 2026/2027</span>
+                </div>
+                <h2 class="hero-title editable" data-key="heroTitle">Membangun Literasi, Menggerakkan Kolaborasi Digital</h2>
+                <p class="hero-desc editable" data-key="heroDesc">
+                    Himpunan Mahasiswa Ilmu Perpustakaan dan Informasi (HIMAPI) merupakan wadah pengembangan intelektual, kepemimpinan, dan pengabdian masyarakat di bidang informasi dan literasi.
+                </p>
+                <div class="hero-cta">
+                    <a href="#tentang" class="btn-primary">Kenali Kami Lebih Dekat</a>
+                    <a href="#galeri" class="btn-outline">Lihat Dokumentasi</a>
+                </div>
+
+                <!-- Statistik Singkat -->
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong class="editable" data-key="stat1Val">85+</strong>
+                        <span class="editable" data-key="stat1Label">Pengurus Aktif</span>
+                    </div>
+                    <div class="stat-line"></div>
+                    <div class="stat">
+                        <strong class="editable" data-key="stat2Val">6</strong>
+                        <span class="editable" data-key="stat2Label">Divisi Strategis</span>
+                    </div>
+                    <div class="stat-line"></div>
+                    <div class="stat">
+                        <strong class="editable" data-key="stat3Val">24+</strong>
+                        <span class="editable" data-key="stat3Label">Program Kerja</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto Utama Organisasi -->
+            <div class="hero-media">
+                <div class="photo-frame main-photo-frame">
+                    <img id="heroPhoto" class="editable-img" data-img-key="heroPhoto" 
+                         src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" 
+                         alt="Foto Bersama Pengurus Organisasi">
+                    <button class="btn-change-photo hidden" onclick="triggerImageUpload('heroPhoto')">
+                        <i class="ph-bold ph-camera"></i> Ganti Foto Utama
+                    </button>
+                    <div class="photo-caption">
+                        <i class="ph-fill ph-users-three"></i>
+                        <span class="editable" data-key="heroPhotoCaption">Rapat Kerja & Pelantikan Pengurus Periode 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. TENTANG ORGANISASI, VISI, & MISI
+         ===================================================================== -->
+    <section id="tentang" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <!-- Kolom Foto Profil Kedua -->
+                <div class="about-photo-col">
+                    <div class="photo-frame secondary-photo-frame">
+                        <img id="aboutPhoto" class="editable-img" data-img-key="aboutPhoto"
+                             src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" 
+                             alt="Kegiatan Diskusi Organisasi">
+                        <button class="btn-change-photo hidden" onclick="triggerImageUpload('aboutPhoto')">
+                            <i class="ph-bold ph-camera"></i> Ganti Foto Profil
+                        </button>
+                    </div>
+                    <div class="floating-year-card">
+                        <span class="year-label">Berdiri Sejak</span>
+                        <strong class="editable" data-key="foundedYear">2014</strong>
+                    </div>
+                </div>
+
+                <!-- Kolom Sejarah, Visi & Misi -->
+                <div class="about-content-col">
+                    <span class="section-kicker">Profil Organisasi</span>
+                    <h2 class="section-title editable" data-key="aboutTitle">Sinergi Inovasi & Pelestarian Pengetahuan</h2>
+                    <p class="about-paragraph editable" data-key="aboutDesc1">
+                        Didirikan sebagai rumah bersama bagi seluruh mahasiswa, organisasi ini hadir untuk menjembatani teori akademik dengan praktik nyata di masyarakat. Kami percaya bahwa akses informasi yang inklusif adalah kunci kemajuan peradaban.
+                    </p>
+                    <p class="about-paragraph editable" data-key="aboutDesc2">
+                        Melalui berbagai program pelatihan literasi digital, tata kelola kearsipan, serta pengabdian taman baca masyarakat, kami terus mencetak kader yang adaptif dan berintegritas.
+                    </p>
+
+                    <div class="vm-cards">
+                        <div class="vm-card">
+                            <div class="vm-icon"><i class="ph-duotone ph-eye"></i></div>
+                            <div>
+                                <h3>Visi Organisasi</h3>
+                                <p class="editable" data-key="orgVision">Menjadi organisasi kemahasiswaan yang unggul, progresif, dan pelopor gerakan literasi informasi di era transformasi digital.</p>
+                            </div>
+                        </div>
+                        <div class="vm-card">
+                            <div class="vm-icon"><i class="ph-duotone ph-target"></i></div>
+                            <div>
+                                <h3>Misi Utama</h3>
+                                <p class="editable" data-key="orgMission">Mengembangkan kompetensi keilmuan anggota, memperluas jejaring kolaborasi eksternal, dan menghadirkan program pengabdian masyarakat yang berkelanjutan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. STRUKTUR PENGURUS INTI (BISA TAMBAH / EDIT / HAPUS)
+         ===================================================================== -->
+    <section id="pengurus" class="team-section">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <span class="section-kicker">Kabinet Kepengurusan</span>
+                    <h2 class="section-title">Pengurus Inti Organisasi</h2>
+                </div>
+                <button id="openAddMemberBtn" class="btn-add-item hidden">
+                    <i class="ph-bold ph-user-plus"></i> Tambah Pengurus
+                </button>
+            </div>
+
+            <!-- Grid Kartu Pengurus (Diisi & dikelola otomatis oleh script.js) -->
+            <div id="teamGrid" class="team-grid"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. GALERI FOTO KEGIATAN (BISA TAMBAH / EDIT / HAPUS)
+         ===================================================================== -->
+    <section id="galeri" class="gallery-section">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <span class="section-kicker">Dokumentasi & Program Kerja</span>
+                    <h2 class="section-title">Galeri Kegiatan Organisasi</h2>
+                </div>
+                <button id="openAddGalleryBtn" class="btn-add-item hidden">
+                    <i class="ph-bold ph-image-square"></i> Tambah Foto Kegiatan
+                </button>
+            </div>
+
+            <!-- Grid Galeri Foto (Diisi & dikelola otomatis oleh script.js) -->
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. KONTAK & FOOTER
+         ===================================================================== -->
+    <footer id="kontak" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <div class="org-brand light">
+                    <div class="org-logo"><i class="ph-fill ph-compass"></i></div>
+                    <div>
+                        <h3 class="editable" data-key="footerOrgName">HIMAPI - Kabinet Aksara Muda</h3>
+                        <span>Organisasi Kemahasiswaan</span>
+                    </div>
+                </div>
+                <p class="editable" data-key="footerAddress">
+                    Gedung Student Center Lt. 2, Ruang Sekretariat Organisasi. Jl. Pendidikan No. 1, Bandung, Jawa Barat.
+                </p>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Hubungi Sekretariat</h4>
+                <ul>
+                    <li><i class="ph ph-envelope-simple"></i> <span class="editable" data-key="contactEmail">sekretariat@himapi-org.ac.id</span></li>
+                    <li><i class="ph ph-instagram-logo"></i> <span class="editable" data-key="contactIg">@himapi.official</span></li>
+                    <li><i class="ph ph-whatsapp-logo"></i> <span class="editable" data-key="contactWa">+62 812-3456-7890 (Humas)</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 <span class="editable" data-key="copyrightName">Himpunan Mahasiswa Ilmu Perpustakaan & Informasi</span>. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Input File Tersembunyi untuk Upload Foto dari Komputer/HP -->
+    <input type="file" id="hiddenFileInput" accept="image/*" class="hidden">
+
+    <!-- =====================================================================
+         MODAL TAMBAH PENGURUS BARU
+         ===================================================================== -->
+    <div id="memberModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Tambah Pengurus Baru</h3>
+                <button class="close-modal" onclick="closeModal('memberModal')">&times;</button>
+            </div>
+            <form id="addMemberForm" class="modal-form">
+                <div class="form-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="mName" required placeholder="Contoh: Raka Pratama">
+                </div>
+                <div class="form-group">
+                    <label>Jabatan / Divisi *</label>
+                    <input type="text" id="mRole" required placeholder="Contoh: Ketua Umum">
+                </div>
+                <div class="form-group">
+                    <label>Angkatan / Prodi</label>
+                    <input type="text" id="mBatch" placeholder="Contoh: Angkatan 2026">
+                </div>
+                <div class="form-group">
+                    <label>Pilih Foto dari Perangkat (Opsional)</label>
+                    <input type="file" id="mPhotoFile" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Atau Masukkan Link URL Foto (Opsional)</label>
+                    <input type="url" id="mPhotoUrl" placeholder="https://...">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('memberModal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan Pengurus</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL TAMBAH GALERI KEGIATAN
+         ===================================================================== -->
+    <div id="galleryModal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Tambah Foto Kegiatan</h3>
+                <button class="close-modal" onclick="closeModal('galleryModal')">&times;</button>
+            </div>
+            <form id="addGalleryForm" class="modal-form">
+                <div class="form-group">
+                    <label>Judul Kegiatan *</label>
+                    <input type="text" id="gTitle" required placeholder="Contoh: Seminar Nasional Literasi Digital">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal / Kategori Kegiatan</label>
+                    <input type="text" id="gDate" placeholder="Contoh: Oktober 2026 • Divisi Keilmuan">
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Singkat</label>
+                    <textarea id="gDesc" rows="2" placeholder="Ceritakan singkat tentang kegiatan ini..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Foto Kegiatan dari Perangkat *</label>
+                    <input type="file" id="gPhotoFile" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Atau Masukkan Link URL Foto</label>
+                    <input type="url" id="gPhotoUrl" placeholder="https://...">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('galleryModal')">Batal</button>
+                    <button type="submit" class="btn-primary">Tambahkan ke Galeri</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Menghubungkan ke File JavaScript Eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>

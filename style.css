@@ -1,0 +1,842 @@
+/* ==========================================================================
+   1. VARIABEL TEMA ORGANISASI (UBAH WARNA UTAMA DI SINI)
+   ========================================================================== */
+:root {
+    --primary: #0f4c81;         /* Biru Klasik Elegan */
+    --primary-dark: #093154;    /* Biru Gelap */
+    --primary-soft: #e0f2fe;    /* Biru Lembut */
+    --accent: #f59e0b;          /* Emas Aksen */
+    --bg-main: #f4f7fb;         /* Latar Belakang Utama */
+    --bg-white: #ffffff;        /* Latar Kartu */
+    --text-dark: #0f172a;       /* Teks Gelap */
+    --text-gray: #475569;       /* Teks Abu-abu */
+    --border: #e2e8f0;          /* Garis Pembatas */
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* ==========================================================================
+   2. RESET, TIPOGRAFI & BACKGROUND UTAMA BERLAPIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.65;
+    /* Mesh gradient lembut + pola titik halus di seluruh halaman */
+    background-color: var(--bg-main);
+    background-image:
+        radial-gradient(at 8% 12%, rgba(14, 165, 233, 0.14) 0px, transparent 45%),
+        radial-gradient(at 92% 18%, rgba(245, 158, 11, 0.12) 0px, transparent 42%),
+        radial-gradient(at 50% 65%, rgba(30, 58, 138, 0.08) 0px, transparent 55%),
+        radial-gradient(rgba(15, 76, 129, 0.11) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    background-attachment: fixed;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.25;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3. MODE EDIT STYLING
+   ========================================================================== */
+body.is-editing .editable {
+    outline: 2px dashed var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+    background-color: rgba(254, 243, 199, 0.55);
+    cursor: text;
+    transition: 0.2s;
+}
+
+body.is-editing .editable:focus {
+    outline: 2px solid var(--primary);
+    background-color: #ffffff;
+}
+
+.edit-banner {
+    background-color: #fef3c7;
+    border-bottom: 1px solid #fcd34d;
+    color: #92400e;
+    padding: 10px 0;
+    font-size: 0.88rem;
+    position: sticky;
+    top: 74px;
+    z-index: 95;
+}
+
+.edit-banner-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.edit-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid #b45309;
+    color: #92400e;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-done {
+    background: #b45309;
+    border: none;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   4. NAVBAR
+   ========================================================================== */
+.navbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 74px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.org-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-dark);
+}
+
+.org-logo {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--primary), #0284c7);
+    color: white;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.org-brand h1, .org-brand h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.org-brand span {
+    font-size: 0.78rem;
+    color: var(--text-gray);
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 26px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--primary);
+}
+
+.btn-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #bae6fd;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-edit.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* ==========================================================================
+   5. HERO SECTION & FOTO UTAMA (BACKGROUND GRADASI BERCAHAYA)
+   ========================================================================== */
+.hero {
+    padding: 76px 0;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.18), transparent 45%),
+        radial-gradient(circle at 70% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(224, 242, 254, 0.72) 100%);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Dekorasi lingkaran cahaya lembut di belakang Hero */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(15, 76, 129, 0.12), transparent 70%);
+    top: -110px;
+    right: -80px;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #dbeafe;
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-size: 2.65rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+}
+
+.hero-desc {
+    color: var(--text-gray);
+    font-size: 1.04rem;
+    margin-bottom: 28px;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--primary);
+}
+
+.stat span {
+    font-size: 0.84rem;
+    color: var(--text-gray);
+}
+
+.stat-line {
+    width: 1px;
+    height: 36px;
+    background: var(--border);
+}
+
+/* Bingkai Foto Utama */
+.photo-frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14);
+    border: 5px solid white;
+    background: #e2e8f0;
+}
+
+.main-photo-frame img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-change-photo {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: var(--accent);
+    color: white;
+    border: 2px solid white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 10;
+}
+
+/* ==========================================================================
+   6. TENTANG ORGANISASI & VISI MISI
+   ========================================================================== */
+.about-section {
+    padding: 80px 0;
+    background:
+        radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.08), transparent 42%),
+        rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.2fr;
+    gap: 54px;
+    align-items: center;
+}
+
+.about-photo-col {
+    position: relative;
+}
+
+.secondary-photo-frame img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    display: block;
+}
+
+.floating-year-card {
+    position: absolute;
+    bottom: -20px;
+    right: -16px;
+    background: linear-gradient(135deg, var(--primary), #0284c7);
+    color: white;
+    padding: 18px 26px;
+    border-radius: 14px;
+    box-shadow: 0 12px 25px rgba(15, 76, 129, 0.3);
+    text-align: center;
+}
+
+.floating-year-card .year-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    opacity: 0.85;
+}
+
+.floating-year-card strong {
+    font-size: 1.85rem;
+    font-family: 'Outfit', sans-serif;
+}
+
+.section-kicker {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+}
+
+.about-paragraph {
+    color: var(--text-gray);
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+}
+
+.vm-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.vm-card {
+    display: flex;
+    gap: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.vm-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.vm-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.vm-card p {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+/* ==========================================================================
+   7. STRUKTUR PENGURUS (GRADASI HANGAT EMAS & BIRU)
+   ========================================================================== */
+.team-section {
+    padding: 80px 0;
+    background:
+        radial-gradient(circle at 90% 25%, rgba(245, 158, 11, 0.11), transparent 45%),
+        radial-gradient(circle at 10% 75%, rgba(15, 76, 129, 0.09), transparent 45%);
+}
+
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.btn-add-item {
+    background: #059669;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.member-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s;
+}
+
+.member-card:hover {
+    transform: translateY(-5px);
+}
+
+.member-photo-wrap {
+    position: relative;
+    height: 250px;
+    background: #e2e8f0;
+}
+
+.member-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-info {
+    padding: 20px 16px;
+}
+
+.member-role {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 8px;
+}
+
+.member-info h3 {
+    font-size: 1.12rem;
+    margin-bottom: 4px;
+}
+
+.member-info p {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.btn-card-delete {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* ==========================================================================
+   8. GALERI KEGIATAN
+   ========================================================================== */
+.gallery-section {
+    padding: 80px 0;
+    background:
+        radial-gradient(circle at 80% 80%, rgba(2, 132, 199, 0.08), transparent 45%),
+        rgba(255, 255, 255, 0.93);
+    border-top: 1px solid var(--border);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 26px;
+}
+
+.gallery-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: white;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.gallery-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.gallery-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+}
+
+.gallery-card:hover .gallery-img-wrap img {
+    transform: scale(1.04);
+}
+
+.gallery-body {
+    padding: 20px;
+}
+
+.gallery-date {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.gallery-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.gallery-body p {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+/* ==========================================================================
+   9. FOOTER (GRADASI BIRU GELAP & AKSEN CAHAYA)
+   ========================================================================== */
+.footer {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.14), transparent 40%),
+        linear-gradient(160deg, #0b192c 0%, #0f172a 60%, #08101d 100%);
+    color: #cbd5e1;
+    padding-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    padding-bottom: 44px;
+}
+
+.org-brand.light h3 {
+    color: white;
+}
+
+.org-brand.light span {
+    color: #94a3b8;
+}
+
+.footer-about p {
+    margin-top: 16px;
+    font-size: 0.92rem;
+    max-width: 440px;
+}
+
+.footer-contact h4 {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+}
+
+.footer-contact ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.92rem;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #1e293b;
+    padding: 20px 0;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* ==========================================================================
+   10. MODAL FORM
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-box {
+    background: white;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: var(--text-gray);
+}
+
+.modal-form {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE HP & TABLET
+   ========================================================================== */
+@media (max-width: 860px) {
+    .hero-grid, .about-grid, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-menu {
+        display: none;
+    }
+    .hero-title {
+        font-size: 2rem;
+    }
+    .floating-year-card {
+        right: 12px;
+        bottom: 12px;
+    }
+}
